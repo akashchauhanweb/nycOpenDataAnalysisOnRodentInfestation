@@ -1,0 +1,19 @@
+# Raw data exceeds git limit
+data/raw/*.csv
+
+# Virtual environment
+.venv
+
+# Spark temp and checkpoint folders
+spark-warehouse/
+.metastore_db/
+checkpoint/
+
+# Logs
+logs/
+*.log
+
+# OS / tooling
+.DS_Store
+.claude
+graphify-out
