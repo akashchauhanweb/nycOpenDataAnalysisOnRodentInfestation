@@ -503,33 +503,6 @@ async function updateMap() {
 
 // ── Trend chart ───────────────────────────────────────────────────────────────
 
-// Shades the RF model test period (2023–2025) on the trend chart
-const testPeriodPlugin = {
-  id: 'testPeriod',
-  afterDraw(chart) {
-    if (!chart.options.plugins?.testPeriod) return;
-    const { ctx, chartArea, scales } = chart;
-    const x1 = scales.x?.getPixelForValue('2023');
-    const x2 = scales.x?.getPixelForValue('2025');
-    if (!x1 || !x2 || x1 >= chartArea.right) return;
-    const clampedX1 = Math.max(x1, chartArea.left);
-    const clampedX2 = Math.min(x2, chartArea.right);
-    ctx.save();
-    ctx.fillStyle = isDark() ? 'rgba(88,152,232,0.07)' : 'rgba(27,58,107,0.05)';
-    ctx.fillRect(clampedX1, chartArea.top, clampedX2 - clampedX1, chartArea.height);
-    ctx.strokeStyle = isDark() ? 'rgba(88,152,232,0.25)' : 'rgba(27,58,107,0.18)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath(); ctx.moveTo(clampedX1, chartArea.top); ctx.lineTo(clampedX1, chartArea.bottom); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = isDark() ? '#5C7A99' : '#7089A8';
-    ctx.font = '9px Plus Jakarta Sans, system-ui';
-    ctx.fillText('RF test period →', clampedX1 + 4, chartArea.top + 13);
-    ctx.restore();
-  },
-};
-Chart.register(testPeriodPlugin);
-
 const vertNowPlugin = {
   id: 'vertNow',
   afterDraw(chart) {
